@@ -1,0 +1,4 @@
+#!/bin/sh
+# CC for torch.compile / triton: gcc without warnings. Python.h and NixOS glibc both define _POSIX_C_SOURCE, so every
+# small launcher triton builds at startup printed ~10 lines of "redefined" warnings (harmless, a wall of text)
+exec gcc -w "$@"
